@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 21</title>
+</head>
+
+
+<body>
+    <form>
+        <label for="nome">Nome do cliente:</label>
+        <input type="text" id="nome" name="nome"><br><br>
+        <input type="button" value="Entrar na fila" onclick="AdicionarNaFila()">
+        <input style="margin-left: 20px;" type="button" value="Sair da fila" onclick="RemoverDaFila()">
+    </form>
+
+    <label for="Lista_Espera">Lista de espera:
+        <p style="display: inline;" id="Lista_Espera"></p>
+    </label>
+    <p id="Lista_clientes"></p>
+
+    <label for="Lista_Atendidos">Lista de atendidos:</label>
+    <p id="Lista_Atendidos"></p>
+
+    <script>
+        let listaClientes = []
+        let listaAtendidos = []
+        let historicoEntradaClientes = []
+        let maiorID = 1
+
+        console.log("Quantidade de clientes na fila:", listaClientes.length)
+
+        function AdicionarNaFila() {
+            let nomeUsuario = document.getElementById("nome").value;
+
+            listaClientes.push([
+                maiorID,
+                nomeUsuario, 
+                new Intl.DateTimeFormat("pt-BR", {
+                    dateStyle: "short",
+                    timeStyle: "medium"
+                }).format(new Date())])
+            historicoEntradaClientes.push([listaClientes[maiorID - 1]])
+            maiorID++
+
+            document.getElementById("Lista_clientes").innerHTML = listaClientes.map(cliente => `ID: ${cliente[0]}, Nome: ${cliente[1]}, Hora de entrada: ${cliente[2]}`).join("<br>")
+
+            document.getElementById("Lista_Espera").innerText = listaClientes.length
+        }
+
+        console.log(maiorID)
+
+        function RemoverDaFila() {
+            if (listaClientes.length === 0) {
+                alert("Nenhum cliente na fila!");
+                return; // <-- impede execução com lista vazia
+            }
+
+            //
+            listaClientes.push(new Intl.DateTimeFormat("pt-BR", {
+                dateStyle: "short",
+                timeStyle: "medium"
+            }).format(new Date()))
+            let teste = listaClientes.shift()
+
+            listaAtendidos.push(teste)
+            document.getElementById("Lista_clientes").innerHTML = listaClientes.map(cliente => `ID: ${cliente[0]}, Nome: ${cliente[1]}, Hora de entrada: ${cliente[2]}`).join("<br>")
+
+            document.getElementById("Lista_Espera").innerText = listaClientes.length
+
+            document.getElementById("Lista_Atendidos").innerHTML = listaAtendidos.map(cliente => `ID: ${cliente[0]}, Nome: ${cliente[1]}, Hora de entrada: ${cliente[2]}, Horario de atendimento: ${cliente[3]}`).join("<br>")
+        }
+
+    </script>
+</body>
+
+</html>

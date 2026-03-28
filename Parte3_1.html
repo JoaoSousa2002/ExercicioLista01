@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 21</title>
+    <style>
+        .lista-container {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .lista-item {
+            padding: 1px 0;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container"> <!--Div criada para organizar o código, não tem função específica -->
+        <form>
+            <label for="nome">Nome do cliente:
+                <input type="text" id="nome" name="nome"><br><br>
+            </label>
+            <input type="button" value="Entrar na fila" onclick="AdicionarNaFila()">
+            <input style="margin-left: 20px;" type="button" value="Sair da fila" onclick="RemoverDaFila()">
+        </form>
+
+        <label for="Lista_Espera">Lista de espera:
+            <p style="display: inline;" id="Lista_Espera"></p>
+            <div id="Lista_clientes" class="lista-container"></div>
+        </label>
+
+        <label for="Lista_Atendidos">Lista de atendidos:
+            <div id="Lista_Atendidos" class="lista-container"></div>
+        </label>
+    </div>
+
+    <script>
+        let nomeCliente = ""
+        let maiorID = 0
+        let menorID = null
+        let listaClientes = [
+            // id: maiorID,
+            // nome: nomeCliente,
+            // entrada: dataEntrada,
+            // saida: dataSaida,
+            // diferenca: saida - entrada
+        ]
+        const dateHora = new Intl.DateTimeFormat("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        })
+
+        console.log("Quantidade de clientes na fila:", listaClientes.length)
+
+        //Função auxiliar para exibir lista de espera
+        function exibirListaEspera() {
+            let clientesEspera = listaClientes.filter(c => c.saida === null).reverse()
+            
+            document.getElementById("Lista_clientes").innerHTML = clientesEspera.map(c => `
+                <div class="lista-item">
+                    ID: ${c.id}, Nome: ${c.nome}, Hora de entrada: ${dateHora.format(c.entrada)}
+                </div>`).join("")
+        }
+
+        //Função auxiliar para exibir lista de atendidos
+        function exibirListaAtendidos() {
+            let clientesAtendidos = listaClientes.filter(c => c.saida !== null).reverse()
+            
+            document.getElementById("Lista_Atendidos").innerHTML = clientesAtendidos.map(c => `
+                <div class="lista-item">
+                    ID: ${c.id}, Nome: ${c.nome}, Hora de entrada: ${dateHora.format(c.entrada)}, Hora de saída: ${dateHora.format(c.saida)}, Tempo de espera: ${c.diferenca}s
+                </div>`).join("")
+        }
+
+        //Cria as propriedades e valores
+        function AdicionarNaFila() {
+            nomeCliente = document.getElementById("nome").value
+            let dataEntrada = new Date()
+
+            //Funcionalidade
+            listaClientes.push(
+                {
+                    id: maiorID,
+                    nome: nomeCliente,
+                    entrada: dataEntrada,
+                    saida: null,
+                    diferenca: null
+                }
+            )
+            console.log("Adicionado: ", listaClientes[maiorID])
+
+            maiorID++
+            exibirListaEspera()
+            document.getElementById("Lista_Espera").innerText = maiorID - menorID
+        }
+
+        //Muda o valor das propriedades "saida" e "diferenca"
+        function RemoverDaFila() {
+            let dataSaida = new Date()
+            if (menorID == maiorID) {
+                alert("Não tem mais clientes na fila")
+                console.error("Não tem mais clientes na fila")
+                return
+            } else if (menorID === null) {
+                menorID = 0
+            }
+
+            //Funcionalidade
+            listaClientes[menorID].saida = dataSaida
+            listaClientes[menorID].diferenca = Math.floor((dataSaida - listaClientes[menorID].entrada) /1000)
+
+            console.log("Removido: ", listaClientes[menorID])
+
+            menorID++
+            exibirListaAtendidos()
+            exibirListaEspera()
+            document.getElementById("Lista_Espera").innerText = maiorID - menorID
+        }
+    </script>
+</body>
+
+</html>

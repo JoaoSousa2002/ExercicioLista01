@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 20</title>
+</head>
+<style>
+    .exercicios_Formularios {
+        border: 2px solid rgb(33, 0, 33);
+        border-radius: 12px;
+        font-family: Arial, Helvetica, sans-serif;
+        width: 600px;
+        margin: 10px;
+        padding-bottom: 10px;
+        padding-left: 10px;
+
+
+    }
+
+    .Resultados {
+        display: inline;
+        margin-left: 10px;
+        font-size: 20px;
+    }
+
+
+</style>
+
+<body>
+    <div id="container">
+        <div id="Texto">
+            <h1>Recriar os exercicio 5-9</h1>
+            <p>Refaça os exercícios que precisam de entrada de dados substituindo o prompt por um formulário. Também
+                faça com que a resposta apareça na própria página HTML em lugar do console.</p>
+        </div>
+
+        <div id="Exercicios">
+            <div id="Exercicio_05">
+                <form class="exercicios_Formularios">
+
+                    <h3>Exercicio 05 - Verificação de Idade:</h3>
+                    <label for="input_Texto_05">Digite sua idade:
+                        <input id="input_Texto_05" type="number">
+                    </label>
+                    <input type="button" value="Verificar" onclick="Exercicio_5()">
+                    <label for="Resultado_05">Resultado:
+                        <p id="Resultado_05" class="Resultados"></p>
+                    </label>
+                </form>
+            </div>
+            <div id="Exercicio_06">
+                <form class="exercicios_Formularios">
+
+                    <h3>Exercicio 06 - Número Par ou Ímpar</h3>
+                    <label for="input_Texto_06">Digite um número:
+                        <input id="input_Texto_06" type="number">
+                    </label>
+                    <input type="button" value="Verificar" onclick="Exercicio_6()">
+                    <label for="Resultado_06">Resultado:
+                        <p id="Resultado_06" class="Resultados"></p>
+                    </label>
+                </form>
+            </div>
+            <div id="Exercicio_07">
+                <form class="exercicios_Formularios">
+
+                    <h3>Exercicio 07 - Nota de Aluno</h3>
+                    <label for="input_Texto_07">Digite a nota:
+                        <input id="input_Texto_07" type="number">
+                    </label>
+                    <input type="button" value="Verificar" onclick="Exercicio_7()">
+                    <label for="Resultado_07">Resultado:
+                        <p id="Resultado_07" class="Resultados"></p>
+                    </label>
+                </form>
+            </div>
+            <div id="Exercicio_08">
+                <form class="exercicios_Formularios">
+
+                    <h3>Exercicio 08 - Operador Ternário</h3>
+                    <label for="input_Texto_8">Digite um numero:
+                        <input id="input_Texto_08" type="number">
+                    </label>
+                    <input type="button" value="Verificar" onclick="Exercicio_8()">
+                    <label for="Resultado_08">Resultado:
+                        <p id="Resultado_08" class="Resultados"></p>
+                    </label>
+                </form>
+            </div>
+            <div id="Exercicio_09">
+                <form class="exercicios_Formularios">
+
+                    <h3>Exercicio 09 - Tabuada com for </h3>
+                    <label for="input_Texto_09">Digite um numero:
+                        <input id="input_Texto_09" type="number">
+                    </label>
+                    <input type="button" value="Verificar" onclick="Exercicio_9()">
+                    <label for="Resultado_09">Resultado:
+                        <p id="Resultado_09" class="Resultados"></p>
+                    </label>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //5 - Verificação de Idade
+        function Exercicio_5() {
+            let idade = Number(document.getElementById("input_Texto_05").value)
+            if (idade < 12) {
+                document.getElementById("Resultado_05").innerText = "Criança."
+            } else if (idade >= 12 && idade < 17) {
+                document.getElementById("Resultado_05").innerText = "Adolescente."
+            } else if (idade >= 18) {
+                document.getElementById("Resultado_05").innerText = "Adulto."
+            }
+        }
+        //6 - Número Par ou Ímpar
+        function Exercicio_6() {
+            let numero = Number(document.getElementById("input_Texto_06").value)
+            if (numero % 2 === 0) {
+                document.getElementById("Resultado_06").innerText = "Par."
+            } else {
+                document.getElementById("Resultado_06").innerText = "Ímpar."
+            }
+        }
+        //7 - Nota do aluno
+        function Exercicio_7() {
+            let notaAluno = Number(document.getElementById("input_Texto_07").value)
+            if (notaAluno >= 7) {
+                document.getElementById("Resultado_07").innerText = "Aprovado."
+            } else if (notaAluno >= 5 && notaAluno < 7) {
+                document.getElementById("Resultado_07").innerText = "Recuperação."
+            } else if (notaAluno < 5) {
+                document.getElementById("Resultado_07").innerText = "Reprovado."
+            }
+        }
+        //8 - Operador Ternario
+        function Exercicio_8() {
+            let num = Number(document.getElementById("input_Texto_08").value)
+
+            //Ternario dentro de Ternario
+            num == 0 ? document.getElementById("Resultado_08").innerText = "Zero" : num > 0 ? document.getElementById("Resultado_08").innerText = "Positivo" : document.getElementById("Resultado_08").innerText = "Negativo"
+        }
+        //9 - Tabuada com for
+        function Exercicio_9() {
+            let num = Number(document.getElementById("input_Texto_09").value)
+
+            let numDezVezes = []
+            for (let i = 0; i < 11; i++) {
+                numDezVezes.push(num + i)
+            }
+            document.getElementById("Resultado_09").innerText = numDezVezes.join(",")
+
+        }
+
+    </script>
+
+</body>
+
+</html>
